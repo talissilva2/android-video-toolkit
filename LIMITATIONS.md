@@ -1,0 +1,15 @@
+# Limitações reais / Known limitations
+
+- **Validação:** código-fonte inicial; nenhum APK/AAR foi compilado ou instalado nesta entrega. O ambiente de criação não contém SDK Android, Gradle ou JDK completo. Os testes JUnit e instrumentados ainda precisam ser executados.
+- **Hardware:** Media3 usa os codecs do dispositivo. Vídeos 1080p, HEVC de entrada, HDR e taxas de quadro altas podem falhar, ser lentos ou gerar aquecimento. 480p é uma opção econômica, não uma garantia de compatibilidade.
+- **Resolução:** a saída pede as dimensões informadas; fallback do encoder pode reduzir resolução. Um MP4 vertical pode conter quadros codificados horizontalmente com metadados de rotação. Alguns encoders podem ajustar dimensões. 480 × 854 é uma aproximação do formato 9:16.
+- **Compressão:** o bitrate é uma solicitação, não uma meta rígida de tamanho. O resultado pode ficar maior que o original. O cálculo de tamanho exclui áudio, cabeçalhos e variação do codec.
+- **Áudio e entrada:** apenas um vídeo e, quando presente e não silenciado, um fluxo de áudio. Sem garantia de todos os codecs/contêineres. Não processa DRM, páginas web, URLs remotas ou transmissões. Sem preservação de subtítulos e sem garantia de preservação de metadados, HDR ou múltiplas faixas.
+- **Corte:** a precisão do tempo depende do formato e timestamps. O app de exemplo não oferece uma interface de corte; o corte existe na API da biblioteca. Intervalos fora da duração do vídeo podem falhar.
+- **Concorrência:** uma exportação por instância. A biblioteca não implementa fila global, recuperação após encerramento do processo, repetição automática, foreground service, notificação ou execução persistente.
+- **Armazenamento:** saída em armazenamento privado. Cancelamento/falha tentam apagar arquivos parciais. Processos encerrados abruptamente podem deixar arquivos. Cabe ao app integrador controlar espaço e remover arquivos bem-sucedidos quando não forem necessários. A demonstração permite descartar o resultado atual; ao girar a tela/encerrar a Activity, o trabalho pode ser cancelado e um resultado anterior pode permanecer privado até limpeza dos dados do app. Uma falha ao salvar uma cópia no seletor do sistema pode deixar destino incompleto.
+- **Segurança e privacidade:** sem backend, telemetria ou permissões de rede; provedores de conteúdo externos podem depender de rede. Não há auditoria criptográfica ou garantia contra arquivos malformados. Não incluir arquivos privados em issues.
+- **Fora do escopo:** concatenação, fotos para vídeo, legendas automáticas, narração, filtros complexos, IA, postagem em redes, integração com Shopee e publicação Maven. Não usa código comercial.
+- **Manutenção:** dependências fixadas em versões conhecidas, não necessariamente recentes. Antes de produção, revisar avisos de segurança, atualizar dependências, testar dispositivos e configurar assinatura/distribuição.
+
+The English README summarizes the supported API and build status. Reports of real-world device behavior are welcome.
